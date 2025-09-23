@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Order Confirmation — Tasty Bites</title>
+  <meta name="description" content="Order confirmation and details" />
+  <link rel="stylesheet" href="order.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card" id="confirmation-card">
+      <h1>Thank you — your order is placed!</h1>
+      <p class="meta" id="order-meta">Loading order details…</p>
+
+      <div id="order-content">
+        <!-- Order details injected by order-script.js -->
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:12px; align-items:center;">
+        <a href="index.html" class="btn">Back to menu</a>
+        <a href="orders.html" class="btn-secondary">View orders</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h2 style="margin-top:0;">Help & Support</h2>
+      <p class="small">
+        If you have any questions about your order, contact our support team via the
+        <a href="contact.html">contact page</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- External script only -->
+  <script src="order-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasty Bites - Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="nav-logo">Tasty Bites</h1>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li id="cart-nav-item">
+          <a href="cart.html">🛒 <span id="cart-count">0</span></a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Menu Page -->
+  <main class="about-page" style="padding-top:100px;">
+    <h2>Our Delicious Menu</h2>
+    <p>Explore authentic Nigerian dishes, freshly prepared every day.</p>
+
+    <div id="menu-container"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Tasty Bites | Crafted with ❤️ by Daniel Adeleke</p>
+    <p>
+      <a href="mailto:Daniavest2022@gmail.com">Email</a> | 
+      <a href="tel:+2349018651283">+234 9018651283</a>
+    </p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top">↑</button>
+
+  <!-- Scripts -->
+  <script src="cart-script.js"></script>
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menu-toggle')?.addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('show');
+    });
+
+    // Menu Data (all items you listed)
+    const menuData = [
+      // Rice
+      {name:"Jollof Rice",desc:"Classic smoky Nigerian jollof with peppers",price:3000,cat:"Rice",img:"images/jollof.jpg",tags:["Popular","Spicy"]},
+      {name:"Fried Rice",desc:"Aromatic rice with vegetables and liver",price:3200,cat:"Rice",img:"images/fried-rice.jpg",tags:["Popular"]},
+      {name:"Coconut Rice",desc:"Rice cooked in rich coconut milk",price:3000,cat:"Rice",img:"images/coconut-rice.jpg"},
+      {name:"Ofada Rice",desc:"Local rice with ofada stew",price:3500,cat:"Rice",img:"images/ofada-rice.jpg",tags:["Spicy"]},
+      {name:"White Rice & Stew",desc:"Fluffy white rice with tomato stew",price:2500,cat:"Rice",img:"images/white-rice-stew.jpg"},
+
+      // Swallows
+      {name:"Pounded Yam",desc:"Smooth and stretchy swallow",price:1500,cat:"Swallows",img:"images/pounded-yam.jpg",tags:["Vegetarian"]},
+      {name:"Eba",desc:"Garri with hot water",price:800,cat:"Swallows",img:"images/eba.jpg",tags:["Vegetarian"]},
+      {name:"Semo",desc:"Smooth semolina swallow",price:1000,cat:"Swallows",img:"images/semo.jpg",tags:["Vegetarian"]},
+      {name:"Amala",desc:"Brown elubo yam swallow",price:1200,cat:"Swallows",img:"images/amala.jpg",tags:["Vegetarian"]},
+      {name:"Fufu",desc:"Soft cassava and plantain swallow",price:1500,cat:"Swallows",img:"images/fufu.jpg",tags:["Vegetarian"]},
+
+      // Soups
+      {name:"Egusi Soup",desc:"Melon seed soup with vegetables",price:2200,cat:"Soups",img:"images/egusi-soup.jpg"},
+      {name:"Efo Riro",desc:"Spinach stew with assorted meats",price:2500,cat:"Soups",img:"images/efo-riro.jpg",tags:["Spicy"]},
+      {name:"Ogbono Soup",desc:"Drawy soup with ogbono seeds",price:2200,cat:"Soups",img:"images/ogbono-soup.jpg"},
+      {name:"Afang Soup",desc:"Hearty soup from Afang leaves",price:2800,cat:"Soups",img:"images/afang-soup.jpg",tags:["Spicy"]},
+      {name:"Banga Soup",desc:"Palm nut soup",price:2600,cat:"Soups",img:"images/banga-soup.jpg"},
+      {name:"Pepper Soup",desc:"Spicy and light broth with meat",price:2800,cat:"Soups",img:"images/pepper-soup.jpg",tags:["Spicy"]},
+
+      // Proteins
+      {name:"Grilled Catfish (Point & Kill)",desc:"Freshly grilled spicy catfish",price:6000,cat:"Proteins",img:"images/grilled-catfish.jpg",tags:["Spicy","Popular"]},
+      {name:"Fried Fish",desc:"Crispy whole fried tilapia or croaker",price:4500,cat:"Proteins",img:"images/fried-fish.jpg"},
+      {name:"Suya",desc:"Spicy grilled skewered beef",price:1200,cat:"Proteins",img:"images/suya.jpg",tags:["Spicy","Popular"]},
+      {name:"Asun",desc:"Spicy roasted goat meat",price:3500,cat:"Proteins",img:"images/asun.jpg",tags:["Spicy"]},
+      {name:"Grilled Chicken",desc:"Seasoned and grilled chicken",price:3000,cat:"Proteins",img:"images/grilled-chicken.jpg"},
+      {name:"Fried Chicken",desc:"Crispy Nigerian-style fried chicken",price:2800,cat:"Proteins",img:"images/fried-chicken.jpg",tags:["Popular"]},
+
+      // Sides
+      {name:"Boiled Plantain",desc:"Ripe or unripe boiled plantains",price:800,cat:"Sides",img:"images/boiled-plantain.jpg",tags:["Vegetarian"]},
+      {name:"Fried Plantain (Dodo)",desc:"Sweet fried ripe plantains",price:1000,cat:"Sides",img:"images/dodo.jpg",tags:["Vegetarian","Popular"]},
+      {name:"Moi Moi",desc:"Steamed bean pudding",price:800,cat:"Sides",img:"images/moi-moi.jpg",tags:["Vegetarian"]},
+      {name:"Beans (Ewa Riro)",desc:"Stewed honey beans with pepper",price:1200,cat:"Sides",img:"images/ewa-riro.jpg",tags:["Vegetarian"]},
+      {name:"Coleslaw",desc:"Creamy cabbage and carrot salad",price:800,cat:"Sides",img:"images/coleslaw.jpg",tags:["Vegetarian"]},
+
+      // Snacks
+      {name:"Puff Puff",desc:"Sweet deep-fried dough balls",price:500,cat:"Snacks",img:"images/puff-puff.jpg",tags:["Vegetarian","Popular"]},
+      {name:"Akara",desc:"Fried bean cakes",price:500,cat:"Snacks",img:"images/akara.jpg",tags:["Vegetarian"]},
+      {name:"Chin Chin",desc:"Crispy fried snack bites",price:700,cat:"Snacks",img:"images/chin-chin.jpg",tags:["Vegetarian"]},
+      {name:"Meat Pie",desc:"Flaky pastry filled with minced meat",price:800,cat:"Snacks",img:"images/meat-pie.jpg",tags:["Popular"]},
+      {name:"Spring Rolls",desc:"Crispy rolls with veggie filling",price:700,cat:"Snacks",img:"images/spring-rolls.jpg",tags:["Vegetarian"]},
+
+      // Drinks
+      {name:"Zobo",desc:"Refreshing hibiscus drink",price:800,cat:"Drinks",img:"images/zobo.jpg",tags:["Vegetarian"]},
+      {name:"Chapman",desc:"Fruity cocktail (non-alcoholic)",price:1200,cat:"Drinks",img:"images/chapman.jpg",tags:["Vegetarian","Popular"]},
+      {name:"Fruit Juice (Mixed)",desc:"Freshly squeezed mixed fruit juice",price:1500,cat:"Drinks",img:"images/fruit-juice.jpg",tags:["Vegetarian"]},
+      {name:"Kunu",desc:"Nutritious millet drink",price:700,cat:"Drinks",img:"images/kunu.jpg",tags:["Vegetarian"]},
+      {name:"Coca-Cola / Fanta / Sprite",desc:"500ml bottled soft drink",price:500,cat:"Drinks",img:"images/soda.jpg",tags:["Vegetarian"]},
+      {name:"Bottle Water",desc:"500ml pure water",price:200,cat:"Drinks",img:"images/water.jpg",tags:["Vegetarian"]},
+
+      // Desserts
+      {name:"Custard",desc:"Smooth and sweet corn pudding",price:1200,cat:"Desserts",img:"images/custard.jpg",tags:["Vegetarian"]},
+      {name:"Chin Chin Cake",desc:"Chewy cake with chin chin bits",price:1500,cat:"Desserts",img:"images/chin-chin-cake.jpg",tags:["Vegetarian"]},
+      {name:"Fruit Salad",desc:"Mix of fresh tropical fruits",price:1800,cat:"Desserts",img:"images/fruit-salad.jpg",tags:["Vegetarian"]}
+    ];
+
+    // Render Menu
+    function renderMenu() {
+      const container = document.getElementById("menu-container");
+      container.innerHTML = "";
+
+      let currentCat = "";
+      menuData.forEach(item => {
+        if (item.cat !== currentCat) {
+          currentCat = item.cat;
+          const catTitle = document.createElement("h3");
+          catTitle.className = "category-title";
+          catTitle.textContent = currentCat;
+          container.appendChild(catTitle);
+        }
+
+        const card = document.createElement("div");
+        card.className = "menu-item";
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <h4>${item.name}</h4>
+          <p>${item.desc}</p>
+          <p class="price">₦${item.price.toLocaleString()}</p>
+          <div class="tags">
+            ${(item.tags || []).map(t => `<span class="tag ${t.toLowerCase()}">${t}</span>`).join("")}
+          </div>
+          <button class="btn btn-success" onclick="Cart.addItem({id:'${item.name}', name:'${item.name}', price:${item.price}, quantity:1})">
+            Add to Cart
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", renderMenu);
+
+    // Back to Top
+    const backToTop = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 300);
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

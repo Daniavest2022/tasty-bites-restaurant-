@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Tasty Bites</title>
+  <meta name="description" content="Complete your order at Tasty Bites" />
+  <link rel="stylesheet" href="order.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Checkout</h1>
+      <p class="meta">Review your items and place your order.</p>
+
+      <!-- Items injected from cart -->
+      <div class="summary-card" id="order-summary">
+        <h2>Loading order summary…</h2>
+        <p>Please review your order below.</p>
+      </div>
+      <div id="checkout-items"></div>
+
+      <!-- Total -->
+      <div class="totals">
+        <div class="order-item">
+          <strong>Total</strong>
+          <strong id="checkout-total">₦0.00</strong>
+        </div>
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-grid">
+          <label>
+            Name
+            <input type="text" id="customer-name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="customer-email" required />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Phone
+            <input type="tel" id="customer-phone" required />
+          </label>
+          <label>
+            Address
+            <textarea id="customer-address" required></textarea>
+          </label>
+        </div>
+
+        <button type="submit" class="btn">Place Order</button>
+      </form>
+    </section>
+  </main>
+  
+  <div class="checkout-footer">
+    <p>© 2025 Tasty Bites | Crafted with ❤️ by Daniel Adeleke</p>
+    <p>
+      <a href="https://www.linkedin.com/in/" target="_blank">LinkedIn</a> | 
+      <a href="mailto:danieladeleke@example.com">Email</a> | 
+      <a href="tel:+2349018651283">+234 9018651283</a>
+    </p>
+  </div>
+
+  <script src="checkout-script.js"></script>
+</body>
+</html>

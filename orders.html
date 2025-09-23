@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Orders — Tasty Bites</title>
+  <meta name="description" content="Your past orders at Tasty Bites" />
+  <link rel="stylesheet" href="order.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>My Orders</h1>
+      <p class="meta">Here’s a history of your past orders.</p>
+
+      <div id="orders-list">
+        <!-- Orders will be injected here -->
+      </div>
+
+      <div style="margin-top:20px; display:flex; gap:12px;">
+        <a href="index.html" class="btn">← Back to Menu</a>
+        <button id="clear-orders" class="btn" style="background:#b00020;">Clear Order History</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="orders-script.js"></script>
+</body>
+</html>

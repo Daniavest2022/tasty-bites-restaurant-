@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tasty Bites - Authentic Nigerian Cuisine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="nav-logo">Tasty Bites</h1>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li id="cart-nav-item">
+          <a href="cart.html">🛒 <span id="cart-count">0</span></a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Carousel -->
+  <!-- Hero Carousel -->
+<section class="hero">
+  <div class="carousel" id="hero-carousel">
+
+    <div class="carousel-slide fade">
+      <img src="images/hero-image.jpg" alt="Delicious Nigerian Dish 1">
+      <div class="hero-content">
+        <h2>Welcome to the true taste of Nigeria</h2>
+        <p>Experience the rich, flavorful dishes from the heart of Lagos.</p>
+        <a href="menu.html" class="btn btn-primary">View Our Menu</a>
+      </div>
+    </div>
+
+    <div class="carousel-slide fade">
+      <img src="images/hero2.jpg" alt="Delicious Nigerian Dish 2">
+      <div class="hero-content">
+        <h2>Authentic Recipes</h2>
+        <p>Passed down through generations, cooked with love.</p>
+        <a href="menu.html" class="btn btn-primary">Order Now</a>
+      </div>
+    </div>
+
+    <div class="carousel-slide fade">
+      <img src="images/hero3.jpg" alt="Delicious Nigerian Dish 3">
+      <div class="hero-content">
+        <h2>Fresh & Local</h2>
+        <p>We use only the freshest, locally-sourced ingredients.</p>
+        <a href="menu.html" class="btn btn-primary">Explore Dishes</a>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+</section>
+
+
+  <!-- Featured Section -->
+  <section class="featured fade-in-stagger">
+    <h2>Why Choose Tasty Bites?</h2>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        🥘 Authentic Recipes<br>Passed down through generations.
+      </div>
+      <div class="feature-card fade-in">
+        🌿 Fresh Ingredients<br>Locally-sourced for vibrant flavors.
+      </div>
+      <div class="feature-card fade-in">
+        ⭐ Customer Love<br>Our guests keep coming back!
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Tasty Bites | Crafted with ❤️ by Daniel Adeleke</p>
+    <p>
+      <a href="https://www.linkedin.com/in/" target="_blank">LinkedIn</a> | 
+      <a href="mailto:Daniavest2022@gmail.com">Email</a> | 
+      <a href="tel:+2349018651283">+234 9018651283</a>
+    </p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top">↑</button>
+
+  <!-- Scripts -->
+  <script src="cart-script.js"></script>
+  <script>
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      document.getElementById("nav-links").classList.toggle("show");
+    }
+    document.getElementById("menu-toggle")?.addEventListener("click", toggleMobileMenu);
+
+    // Hero carousel logic
+    let slideIndex = 0;
+    function showSlides() {
+      const slides = document.querySelectorAll(".carousel-slide");
+      slides.forEach(slide => slide.style.display = "none");
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1; }
+      slides[slideIndex-1].style.display = "block";
+      setTimeout(showSlides, 5000); // Auto change every 5s
+    }
+    document.addEventListener("DOMContentLoaded", showSlides);
+
+    function plusSlides(n) {
+      const slides = document.querySelectorAll(".carousel-slide");
+      slides.forEach(slide => slide.style.display = "none");
+      slideIndex += n;
+      if (slideIndex > slides.length) { slideIndex = 1; }
+      if (slideIndex < 1) { slideIndex = slides.length; }
+      slides[slideIndex-1].style.display = "block";
+    }
+
+    // Back to top
+    const backToTop = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) backToTop.classList.add("show");
+      else backToTop.classList.remove("show");
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

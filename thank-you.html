@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">  
+<head>  
+  <meta charset="utf-8" />  
+  <meta name="viewport" content="width=device-width,initial-scale=1" />  
+  <title>Order Confirmation — Tasty Bites</title>  
+  <meta name="description" content="Order confirmation and details" />  
+  <style>  
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin: 0; padding: 20px; background:#f7f7f7; color:#222; }  
+    .container { max-width: 900px; margin: 0 auto; }  
+    .card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }  
+    h1 { margin:0 0 8px 0; }  
+    .meta { color:#666; margin-bottom:16px; }  
+    .order-section { margin-top:12px; }  
+    .order-item { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; }  
+    .totals { margin-top:12px; border-top:1px dashed #eee; padding-top:12px; }  
+    .btn { display:inline-block; padding:10px 14px; border-radius:8px; background:#0b6d44; color:#fff; text-decoration:none; font-weight:600; }  
+    .muted { color:#666; font-size:0.95rem; }  
+    .small { font-size:0.9rem; color:#555; }  
+    .notice { background:#fffbe6; border:1px solid #ffe58f; padding:12px; border-radius:8px; margin:12px 0; }  
+    pre { background:#f4f4f4; padding:10px; border-radius:6px; overflow:auto; }  
+    @media (max-width:700px) { .order-item { flex-direction:column; align-items:flex-start; gap:6px; } }  
+  </style>  
+</head>  
+<body>  
+  <main class="container">  
+    <section class="card" id="confirmation-card">  
+      <h1>Thank you — your order is placed!</h1>  
+      <p class="meta" id="order-meta">Loading order details…</p>  
+
+      <div id="order-content">  
+        <!-- Order details injected by script -->  
+      </div>  
+
+      <div style="margin-top:18px; display:flex; gap:12px; align-items:center;">  
+        <a href="index.html" class="btn">Back to menu</a>  
+        <a href="orders.html" style="padding:10px 14px; border-radius:8px; background:#eee; color:#111; text-decoration:none;">View orders</a>  
+      </div>  
+    </section>  
+
+    <section class="card" style="margin-top:16px;">  
+      <h2 style="margin-top:0;">Help & Support</h2>  
+      <p class="small">If you have any questions about your order, contact our support team via the <a href="contact.html">contact page</a>.</p>  
+    </section>  
+  </main>  
+
+  <script>  
+    (function () {  
+      // Helpers  
+      function qs(key) {  
+        const params = new URLSearchParams(window.location.search);  
+        return params.get(key);  
+      }  
+
+      function safeParseJSON(str, fallback) {  
+        try {  
+          return JSON.parse(str);  
+        } catch (e) {  
+          return fallback;  
+        }  
+      }  
+
+      function formatCurrency(amount) {  
+        try {  
+          return new Intl.NumberFormat("en-NG", {  
+            style: "currency",  
+            currency: "NGN",  
+            minimumFractionDigits: 2  
+          }).format(amount);  
+        } catch (e) {  
+          return "₦" + (Number(amount) || 0).toFixed(2);  
+        }  
+      }  
+
+      // Load order from localStorage (set during checkout)  
+      const orderData = safeParseJSON(localStorage.getItem("lastOrder"), null);  
+      const metaEl = document.getElementById("order-meta");  
+      const contentEl = document.getElementById("order-content");  
+
+      if (!orderData) {  
+        metaEl.textContent = "No recent order found.";  
+        contentEl.innerHTML = "<p class='muted'>It looks like you came here directly. Please place an order first.</p>";  
+        return;  
+      }  
+
+      // Show order meta  
+      const date = new Date(orderData.timestamp).toLocaleString();  
+      metaEl.textContent = `Order #${orderData.id} • Placed on ${date}`;  
+
+      // Build order items  
+      let itemsHtml = "<div class='order-section'>";  
+      orderData.items.forEach(item => {  
+        itemsHtml += `  
+          <div class="order-item">  
+            <span>${item.name} (x${item.quantity})</span>  
+            <span>${formatCurrency(item.price * item.quantity)}</span>  
+          </div>  
+        `;  
+      });  
+      itemsHtml += `  
+        <div class="totals"><strong>Total: ${formatCurrency(orderData.total)}</strong></div>  
+      </div>`;  
+
+      // Customer info  
+      const customerHtml = `  
+        <div class="order-section">  
+          <h3>Customer Details</h3>  
+          <p><strong>Name:</strong> ${orderData.customer.name}</p>  
+          <p><strong>Email:</strong> ${orderData.customer.email}</p>  
+          <p><strong>Phone:</strong> ${orderData.customer.phone}</p>  
+          <p><strong>Address:</strong> ${orderData.customer.address}</p>  
+          <p><strong>Payment Method:</strong> ${orderData.customer.payment}</p>  
+        </div>  
+      `;  
+
+      contentEl.innerHTML = itemsHtml + customerHtml;  
+
+      // Clear cart but keep this order in storage  
+      localStorage.removeItem("tastyBitesCart");  
+    })();  
+  </script>  
+</body>  
+</html>
